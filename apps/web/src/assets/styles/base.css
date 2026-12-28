@@ -1,0 +1,126 @@
+@import 'tailwindcss';
+
+@plugin '@tailwindcss/typography';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  /* Palette taken from the school logo. See README for roles. */
+
+  /* primary = pine green, for buttons and links (600 is the main shade) */
+  --color-primary-50: #f1f8ec;
+  --color-primary-100: #ddefd0;
+  --color-primary-200: #bfe0a6;
+  --color-primary-300: #98cc74;
+  --color-primary-400: #6aaf3d;
+  --color-primary-500: #529532;
+  --color-primary-600: #3f7d26;
+  --color-primary-700: #33651f;
+  --color-primary-800: #2a511b;
+  --color-primary-900: #234318;
+  --color-primary-950: #12250a;
+
+  /* shield = slate blue of the logo shield, for headings and text (700 is the main shade) */
+  --color-shield-50: #f7f9fa;
+  --color-shield-100: #dce3ea;
+  --color-shield-200: #bcc8d5;
+  --color-shield-300: #94a5b9;
+  --color-shield-400: #6b8098;
+  --color-shield-500: #4d627c;
+  --color-shield-600: #3a4f69;
+  --color-shield-700: #2b3d55;
+  --color-shield-800: #22314a;
+  --color-shield-900: #1a263a;
+  --color-shield-950: #101827;
+
+  /* Named colours, for readability in components */
+  --color-shield: #2b3d55;
+  --color-ribbon: #6aaf3d;
+  --color-pine: #3f7d26;
+  --color-snow: #f7f9fa;
+  --color-ridge: #dce3ea;
+
+  /* Mukta for body text, Baloo 2 for headings. Both support Devanagari. */
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading), var(--font-body), ui-sans-serif, system-ui, sans-serif;
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-ridge, currentcolor);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center rounded-md border border-gray-400 bg-white px-6 py-3 text-center text-base leading-snug font-medium text-gray-700 shadow-md transition duration-200 ease-in hover:border-gray-600 hover:bg-gray-100 hover:shadow-none focus:ring-2 focus:ring-primary-600 focus:ring-offset-2 focus:ring-offset-primary-100 md:px-8 dark:border-slate-500 dark:bg-transparent dark:text-slate-300 dark:hover:border-slate-700 dark:hover:bg-slate-700 dark:hover:text-white;
+}
+
+@utility btn-primary {
+  @apply border-primary-600 bg-primary-600 font-semibold text-white hover:border-primary-800 hover:bg-primary-800 hover:text-white dark:border-primary-700 dark:bg-primary-700 dark:text-white dark:hover:border-primary-900 dark:hover:bg-primary-900;
+}
+
+@utility card {
+  @apply w-full rounded-lg border border-gray-200 bg-white px-6 py-8 shadow-sm backdrop-blur-sm dark:border-gray-700 dark:bg-slate-900;
+}
+
+/*
+  rehype-pretty-code compila cada bloque con los dos temas de Shiki a la vez y deja
+  ambos como variables CSS en cada span. Hay que aplicar explícitamente la que toca:
+  sin estas reglas el código hereda el color de `prose` y sale sin resaltar.
+  Marca los bloques con data-theme, no con una clase .shiki.
+*/
+[data-theme],
+[data-theme] span {
+  color: var(--shiki-light);
+  font-style: var(--shiki-light-font-style);
+  font-weight: var(--shiki-light-font-weight);
+  text-decoration: var(--shiki-light-text-decoration);
+}
+
+.dark [data-theme],
+.dark [data-theme] span {
+  color: var(--shiki-dark);
+  font-style: var(--shiki-dark-font-style);
+  font-weight: var(--shiki-dark-font-weight);
+  text-decoration: var(--shiki-dark-text-decoration);
+}
+
+/* Hero: the Panchachuli ridge draws itself once on load. */
+.ridge-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ridge-line {
+    animation: ridge-draw 2.4s ease-out both;
+  }
+}
+
+@keyframes ridge-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}

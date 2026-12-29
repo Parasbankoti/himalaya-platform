@@ -7,7 +7,7 @@ const SchoolFooter = () => (
   <footer className="border-t border-ridge bg-white">
     <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-[2fr_1fr_1fr]">
       <div className="flex gap-4">
-        <Image src="/logo.png" alt="" width={53} height={60} className="h-15 w-auto shrink-0" />
+        <Image src="/media/brand/logo.png" alt="" width={53} height={60} className="h-15 w-auto shrink-0" />
         <div>
           <p className="font-display text-lg font-bold text-shield">{school.fullName}</p>
           <p className="text-shield-600">

@@ -1,0 +1,9 @@
+# Put this file in people/teachers or people/administrators.
+# One person per line: Name | Role | Subject (subject is optional).
+# Name each photo exactly like the person's name, for example "Prakash Karki.jpg".
+#
+# हर पंक्ति में एक व्यक्ति: नाम | पद | विषय (विषय वैकल्पिक है)।
+# हर फ़ोटो का नाम व्यक्ति के नाम जैसा रखें, जैसे "Prakash Karki.jpg"।
+
+Prakash Karki | Manager |
+Example Teacher | PGT | English

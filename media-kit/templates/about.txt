@@ -1,0 +1,23 @@
+# Copy this file into each event folder and fill it in.
+# इस फ़ाइल को हर कार्यक्रम के फ़ोल्डर में कॉपी करें और भरें।
+#
+# Lines starting with # are notes and are ignored.
+# Write after the colon (:). Leave a line empty if you don't know.
+
+Title: Debate Competition
+Title (Hindi): वाद-विवाद प्रतियोगिता
+Date: 9 September 2026
+Series: Debate competition
+
+Summary: 44 students from classes 6 to 12 debated in English, Hindi and Kumaoni.
+Summary (Hindi): कक्षा 6 से 12 के 44 विद्यार्थियों ने अंग्रेज़ी, हिंदी और कुमाऊँनी में वाद-विवाद किया।
+
+# Only write "yes" if the school allows these photos of students online.
+# "yes" तभी लिखें जब विद्यालय इन फ़ोटो को ऑनलाइन दिखाने की अनुमति देता हो।
+Photos may be shown online: yes
+
+Photographer:
+
+# Optional: a short caption for a photo. Use the photo's file name, then | and the caption.
+# वैकल्पिक: फ़ोटो का नाम, फिर | और छोटा विवरण।
+Caption: IMG_1234.jpg | Senior group debating in Kumaoni

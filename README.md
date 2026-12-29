@@ -8,6 +8,8 @@ Website, admin panel and API for KMSB Himalaya Inter College, Chaukori.
 | `apps/admin` | Staff admin panel (React + Vite) | Not started |
 | `apps/api` | API (NestJS, modular monolith) | Not started |
 | `packages/shared` | Shared types and Zod validation | Not started |
+| `media-kit` | Monthly photo sync from the school's Google Drive, plus staff guide and templates | Ready; see media-kit/README.md |
+| `apps/web/public/media` | Photos and documents shown on the site (written by the sync) | Folders created; only the logo so far |
 
 ## Run locally
 
